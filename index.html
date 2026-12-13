@@ -1678,6 +1678,17 @@ window.ITO_MB = (() => {
   } else route();
 })();
 
+// Logo: "INDIA TRADE" is letter-spaced so it spans exactly the width of "bservatory" (refits on font load and resize)
+function fitLogo() {
+  const a = document.querySelector('.home-link .w0'), b = document.querySelector('.home-link .w1');
+  if (!a || !b) return;
+  a.style.letterSpacing = '0'; a.style.width = 'auto';
+  const W = b.getBoundingClientRect().width, nat = a.getBoundingClientRect().width, n = a.textContent.length;
+  if (W && nat) { a.style.letterSpacing = ((W - 2 - nat) / (n - 1)) + 'px'; a.style.width = (W - 1) + 'px'; }
+}
+fitLogo();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLogo);
+{ let ft; addEventListener('resize', () => { clearTimeout(ft); ft = setTimeout(fitLogo, 120); }); }
 </script>
 </body>
 </html>
